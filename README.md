@@ -67,7 +67,7 @@ Der Online-Status wird automatisch alle paar Minuten per GitHub Action aktualisi
 | Moderator | Staffcrafter | 🔴 Offline |
 | Moderator | DDR_Maik | 🔴 Offline |
 
-_Zuletzt aktualisiert: 2026-12-08 08:36 UTC_
+_Zuletzt aktualisiert: 2026-12-08 20:51 UTC_
 <!-- TEAM-STATUS:END -->
 
 ### Roadmap
