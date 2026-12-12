@@ -1,61 +1,38 @@
-# 🍪 The Cookie SMP
+# Kecks Network
 
-*A peaceful Minecraft Java Edition survival server for builders, explorers and traders.*
+Minecraft-Netzwerk mit Survival, Cookie SMP, BedWars, Arena, Spleef und Parkour. Deutsch und Englisch, dazu Menüs auf Russisch und Polnisch.
 
-[![Minecraft Java 1.21.11](https://img.shields.io/badge/Minecraft-Java%201.21.11-a9702c?style=flat-square)](https://www.minecraft.net/) [![Minimal PvP](https://img.shields.io/badge/PvP-Minimal-a9702c?style=flat-square)](#) [![German and English community](https://img.shields.io/badge/Community-DE%20%7C%20EN-a9702c?style=flat-square)](#) [![Server Status](https://api.mcsrvstat.us/icon/cookie-smp.minecraft.party)](https://cookie-smp.minecraft.party)
+```
+kecks-network.mctun.net
+```
 
-**Choose your Language**
+[Discord](https://discord.gg/kaTjfWDTFJ) · [Voten auf minecraft-server.eu](https://minecraft-server.eu/vote/index/23A3A) · [English](#english)
 
-[![Deutsch](https://img.shields.io/badge/Sprache-Deutsch-1a1a1a?style=for-the-badge)](#deutsch) [![English](https://img.shields.io/badge/Language-English-00247d?style=for-the-badge)](#english)
+## Deutsch
 
-> [!TIP]
-> **Server Adresse / Server Address**
-> ```
-> cookie-smp.minecraft.party
-> ```
-> ⭐ Gefällt dir das Projekt? Lass gerne einen Stern da. / Like the project? Feel free to leave a star.
+Du landest zuerst in der Lobby. Von dort geht es durch die Tore oder mit dem Kompass weiter.
 
----
+| Modus | Was dich erwartet |
+| ----- | ----------------- |
+| Survival | Normale Welt mit Nether und End, Farmwelt, Homes und Geld. Dein Land schützt du mit einer Goldschaufel. |
+| Cookie SMP | Unser Community-SMP mit Dungeons, Shops und eigenen Items. Wenig PvP. |
+| Kreativ | Eigene Plots mit 34×34 Blöcken, `/plot auto` reicht. |
+| BedWars | 1v1 und 2v2v2, für jede Runde entsteht eine neue Karte. |
+| Arena | FFA mit festem Kit und Geld pro Kill. |
+| Spleef | Zwei Ebenen Schnee, Schneebälle, der Letzte gewinnt. |
+| Parkour | Jeden Tag neue Strecken in vier Stufen mit Bestenliste. |
 
-## 🇩🇪 Deutsch
+### Beitreten
 
-### Über uns
+1. Minecraft Java Edition öffnen, Version 1.8 oder neuer.
+2. Mehrspieler, Server hinzufügen, Adresse `kecks-network.mctun.net` eintragen.
+3. Verbinden.
 
-The Cookie SMP ist ein Minecraft Java Edition Survival Server, der auf Bauen, Erkunden und Handeln statt auf Kampf ausgerichtet ist. Die Community setzt bewusst auf sehr geringes PvP und ist vollständig zweisprachig. Deutsch und Englisch werden gleichermaßen unterstützt.
+Der Cookie SMP ist weiter auch direkt unter `cookie-smp.minecraft.party` erreichbar.
 
-### Features
+### Team
 
-| Feature                 | Beschreibung                                                                     |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| Custom Dungeons          | Handgebaute Dungeons mit eigenen Herausforderungen, die laufend erweitert werden   |
-| Wirtschaftssystem        | Ein spielergetriebener Markt mit Shops und freiem Handel                          |
-| Land Claims              | Zuverlässiger Schutz für Bauwerke vor Griefing                                    |
-| Zweisprachige Community  | Volle Unterstützung für Deutsch und Englisch, in Chat und Support                 |
-| Geringes PvP             | Community und Zusammenarbeit stehen im Vordergrund                                |
-| Eigene Custom Items      | Zusätzliche Ingame-Features und Items, die es sonst nirgendwo gibt                 |
-
-> [!NOTE]
-> **So trittst du bei**
-> 1. Minecraft Java Edition öffnen
-> 2. Mehrspieler auswählen und Server hinzufügen
-> 3. Adresse eintragen: `cookie-smp.minecraft.party`
-> 4. Verbinden und loslegen
-
-### Serverinformationen
-
-|          |                                 |
-| -------- | ------------------------------- |
-| Server   | The Cookie SMP                  |
-| Adresse  | `cookie-smp.minecraft.party`    |
-| Edition  | Minecraft Java Edition           |
-| Version  | 1.21.11                          |
-| PvP      | Sehr gering                      |
-| Sprachen | Deutsch, Englisch                 |
-| Fokus    | Survival, Community, Erkundung    |
-
-### 👥 Team Übersicht
-
-Der Online-Status wird automatisch alle paar Minuten per GitHub Action aktualisiert.
+Die Tabelle zeigt, wer gerade auf dem Cookie SMP online ist.
 
 <!-- TEAM-STATUS:START -->
 | Rolle | Name | Status |
@@ -70,66 +47,24 @@ Der Online-Status wird automatisch alle paar Minuten per GitHub Action aktualisi
 _Zuletzt aktualisiert: 2026-12-12 08:57 UTC_
 <!-- TEAM-STATUS:END -->
 
-### Roadmap
+## English
 
-| Status   | Punkt                         |
-| -------- | ------------------------------ |
-| Erledigt | Serverstart                    |
-| Erledigt | Wirtschaftssystem               |
-| Erledigt | Land Claims                     |
-| Erledigt | Custom Dungeons                 |
-| Erledigt | Deutsch und Englisch             |
-| Geplant  | Weitere Herausforderungen        |
-| Geplant  | Erweiterte Erkundungsinhalte      |
-| Geplant  | Community Events                  |
+You start in the lobby. Walk through a gate or use the compass to pick a mode.
 
----
+| Mode | What you get |
+| ---- | ------------ |
+| Survival | Regular world with Nether and End, a resource world, homes and money. Claim land with a golden shovel. |
+| Cookie SMP | Our community SMP with dungeons, shops and custom items. Little PvP. |
+| Creative | Your own 34×34 plot, just type `/plot auto`. |
+| BedWars | 1v1 and 2v2v2 on a new map every round. |
+| Arena | FFA with a fixed kit and money for every kill. |
+| Spleef | Two layers of snow, snowballs, last one standing wins. |
+| Parkour | New courses every day in four difficulties with a leaderboard. |
 
-## 🇬🇧 English
+### How to join
 
-### About
+1. Open Minecraft Java Edition, version 1.8 or newer.
+2. Multiplayer, Add Server, address `kecks-network.mctun.net`.
+3. Connect.
 
-The Cookie SMP is a Minecraft Java Edition survival server built around building, exploring and trading rather than combat. The community keeps PvP minimal and is fully bilingual, supporting German and English players equally.
-
-### Features
-
-| Feature             | Description                                                                |
-| -------------------- | ---------------------------------------------------------------------------- |
-| Custom Dungeons      | Original, hand built dungeons with challenges that keep growing over time    |
-| Economy               | A market run entirely by players, including shops and free trading          |
-| Land Claims           | Reliable protection for builds against griefing                             |
-| Bilingual Community   | Full support in German and English, in chat and in support                  |
-| Low PvP               | Community and cooperation take priority over combat                         |
-| Custom Items          | Extra ingame features and items you will not find anywhere else              |
-
-> [!NOTE]
-> **How to join**
-> 1. Open Minecraft Java Edition
-> 2. Go to Multiplayer and add a server
-> 3. Enter the address: `cookie-smp.minecraft.party`
-> 4. Connect and start playing
-
-### Server Information
-
-|           |                                   |
-| --------- | ---------------------------------- |
-| Server    | The Cookie SMP                     |
-| Address   | `cookie-smp.minecraft.party`       |
-| Edition   | Minecraft Java Edition               |
-| Version   | 1.21.11                              |
-| PvP       | Minimal                              |
-| Languages | German, English                      |
-| Focus     | Survival, Community, Exploration      |
-
-### Roadmap
-
-| Status  | Item                          |
-| ------- | ------------------------------ |
-| Done    | Server launch                   |
-| Done    | Economy system                   |
-| Done    | Land claims                      |
-| Done    | Custom dungeons                   |
-| Done    | German and English support         |
-| Planned | Additional challenges               |
-| Planned | Expanded exploration content         |
-| Planned | Community events                      |
+The Cookie SMP is also still available directly at `cookie-smp.minecraft.party`.
