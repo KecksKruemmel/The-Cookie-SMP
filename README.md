@@ -44,7 +44,7 @@ Die Tabelle zeigt, wer gerade auf dem Cookie SMP online ist.
 | Moderator | Staffcrafter | 🔴 Offline |
 | Moderator | DDR_Maik | 🔴 Offline |
 
-_Zuletzt aktualisiert: 2026-12-14 05:14 UTC_
+_Zuletzt aktualisiert: 2026-12-14 22:55 UTC_
 <!-- TEAM-STATUS:END -->
 
 ## English
