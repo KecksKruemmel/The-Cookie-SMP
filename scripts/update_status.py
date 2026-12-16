@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fragt den Online-Status des Cookie SMP Servers ab und schreibt eine
+Fragt den Online-Status des Kecks Network Servers ab und schreibt eine
 aktuelle Team-Status-Tabelle zwischen die Marker in der README.md.
 
 Benoetigt: pip install mcstatus
@@ -11,7 +11,7 @@ import sys
 
 from mcstatus import JavaServer
 
-SERVER_ADDRESS = "cookie-smp.minecraft.party"
+SERVER_ADDRESS = "kecks-network.mctun.net"
 README_PATH = "README.md"
 
 # Rolle -> Minecraft-Name. Reihenfolge bestimmt die Reihenfolge in der Tabelle.
