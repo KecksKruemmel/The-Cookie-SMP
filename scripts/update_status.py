@@ -8,7 +8,6 @@ Benoetigt: pip install mcstatus
 
 import re
 import sys
-from datetime import datetime, timezone
 
 from mcstatus import JavaServer
 
@@ -21,41 +20,40 @@ TEAM = [
     ("Manager", "Jecrafter"),
     ("Admin", "Drr_Benjii"),
     ("Developer", "Tobias86825"),
-    ("Moderator", "Staffcrafter"),
-    ("Moderator", "DDR_Maik"),
 ]
 
 START_MARKER = "<!-- TEAM-STATUS:START -->"
 END_MARKER = "<!-- TEAM-STATUS:END -->"
 
 
-def get_online_players() -> set[str]:
-    """Fragt den Server per Java-Query ab. Gibt bei Fehlern eine leere Menge zurueck."""
+def get_online_players() -> set[str] | None:
+    """Namen online (kleingeschrieben). None heisst: Status unbekannt."""
     try:
-        server = JavaServer.lookup(SERVER_ADDRESS)
-        status = server.status()
-        if not status.players.sample:
-            return set()
-        return {p.name for p in status.players.sample}
-    except Exception as exc:  # Server offline, Timeout, etc.
+        status = JavaServer.lookup(SERVER_ADDRESS, timeout=10).status()
+    except Exception as exc:  # Server offline, Timeout, DNS
         print(f"Konnte Serverstatus nicht abfragen: {exc}", file=sys.stderr)
-        return set()
+        return None
+    sample = status.players.sample or []
+    if status.players.online > 0 and not sample:
+        return None  # Spielerliste wird vom Server versteckt
+    return {p.name.casefold() for p in sample}
 
 
-def build_table(online_players: set[str]) -> str:
-    rows = [
-        "| Rolle | Name | Status |",
-        "| ----- | ---- | ------ |",
-    ]
+def build_table(online_players: set[str] | None) -> str:
+    cells = []
     for role, name in TEAM:
-        online = name in online_players
-        status = "🟢 Online" if online else "🔴 Offline"
-        rows.append(f"| {role} | {name} | {status} |")
-
-    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    rows.append("")
-    rows.append(f"_Zuletzt aktualisiert: {timestamp}_")
-    return "\n".join(rows)
+        if online_players is None:
+            status = "⚪ Unbekannt"
+        elif name.casefold() in online_players:
+            status = "🟢 Online"
+        else:
+            status = "🔴 Offline"
+        cells.append(
+            f'<td align="center" width="25%">'
+            f'<img src="https://mc-heads.net/avatar/{name}/96" width="72" alt="{name}"><br>'
+            f"<b>{name}</b><br><sub>{role}</sub><br>{status}</td>"
+        )
+    return "<table>\n<tr>\n" + "\n".join(cells) + "\n</tr>\n</table>"
 
 
 def update_readme(table: str) -> bool:

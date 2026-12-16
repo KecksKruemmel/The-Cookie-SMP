@@ -1,36 +1,37 @@
-name: Update Team Online Status
+name: Team Status
 
 on:
   schedule:
-    # Alle 10 Minuten
     - cron: "*/10 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
+concurrency:
+  group: team-status
+  cancel-in-progress: true
+
 jobs:
   update-status:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Repo auschecken
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Python einrichten
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Abhaengigkeiten installieren
-        run: pip install mcstatus
+      - run: pip install mcstatus
 
-      - name: Status abfragen und README aktualisieren
-        run: python scripts/update_status.py
+      - run: python scripts/update_status.py
 
-      - name: Aenderungen committen
+      - name: Nur bei Aenderung committen
         run: |
+          git diff --quiet -- README.md && exit 0
           git config user.name "cookie-smp-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add README.md
-          git diff --quiet --cached || git commit -m "Update Team-Online-Status"
+          git commit -m "chore: Teamstatus aktualisiert" -- README.md
+          git pull --rebase
           git push
