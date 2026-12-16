@@ -26,28 +26,28 @@ START_MARKER = "<!-- TEAM-STATUS:START -->"
 END_MARKER = "<!-- TEAM-STATUS:END -->"
 
 
-def get_online_players() -> set[str] | None:
-    """Namen online (kleingeschrieben). None heisst: Status unbekannt."""
+def get_online_players() -> tuple[set[str], bool] | None:
+    """(Namen online kleingeschrieben, Liste vollstaendig?). None heisst: unbekannt."""
     try:
         status = JavaServer.lookup(SERVER_ADDRESS, timeout=10).status()
     except Exception as exc:  # Server offline, Timeout, DNS
         print(f"Konnte Serverstatus nicht abfragen: {exc}", file=sys.stderr)
         return None
     sample = status.players.sample or []
-    if status.players.online > 0 and not sample:
-        return None  # Spielerliste wird vom Server versteckt
-    return {p.name.casefold() for p in sample}
+    names = {p.name.casefold() for p in sample}
+    return names, len(names) >= status.players.online
 
 
-def build_table(online_players: set[str] | None) -> str:
+def build_table(result: tuple[set[str], bool] | None) -> str:
+    online_players, complete = result if result is not None else (set(), False)
     cells = []
     for role, name in TEAM:
-        if online_players is None:
-            status = "⚪ Unbekannt"
-        elif name.casefold() in online_players:
+        if name.casefold() in online_players:
             status = "🟢 Online"
-        else:
+        elif complete:
             status = "🔴 Offline"
+        else:
+            status = "⚪ Unbekannt"
         cells.append(
             f'<td align="center" width="25%">'
             f'<img src="https://mc-heads.net/avatar/{name}/96" width="72" alt="{name}"><br>'
