@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="Kecks Network" width="100%">
 
-### Ein Server, sieben Modi. Such dir ein Tor aus.
+### Ein Server, sieben Modi. Deutsch und Englisch, ab Version 1.8.
 
 [![Discord](https://img.shields.io/badge/Discord-Beitreten-F59E0B?style=for-the-badge&logo=discord&logoColor=white&labelColor=161b22)](https://discord.gg/kaTjfWDTFJ)
 [![Voten](https://img.shields.io/badge/Voten-minecraft%E2%80%93server.eu-F59E0B?style=for-the-badge&labelColor=161b22)](https://minecraft-server.eu/vote/index/23A3A)
@@ -10,7 +10,7 @@
 
 </div>
 
-## 🚀 Sofort spielen
+## Sofort spielen
 
 ```
 kecks-network.mctun.net
@@ -20,29 +20,29 @@ kecks-network.mctun.net
 2. **Mehrspieler** und dann **Server hinzufügen**
 3. Adresse einfügen und verbinden. Du landest direkt in der Lobby
 
-## ⛏️ Die Modi
+## Die Modi
 
 <table>
 <tr>
-<td width="50%" valign="top"><h3>🌳 Survival</h3>Nether, End, Farmwelt, Homes und Geld. Dein Land schützt du mit einer Goldschaufel.</td>
-<td width="50%" valign="top"><h3>🍪 Cookie SMP</h3>Unser Community SMP mit Dungeons, Shops und eigenen Items. Wenig PvP.</td>
+<td width="50%" valign="top"><h3>Survival</h3>Nether, End, Farmwelt, Homes und Geld. Dein Land schützt du mit einer Goldschaufel.</td>
+<td width="50%" valign="top"><h3>Cookie SMP</h3>Unser Community SMP mit Dungeons, Shops und eigenen Items. Wenig PvP.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>🎨 Kreativ</h3>Dein eigenes Plot mit 34×34 Blöcken. <code>/plot auto</code> reicht.</td>
-<td width="50%" valign="top"><h3>🛏️ BedWars</h3>1v1 und 2v2v2, für jede Runde entsteht eine neue Karte.</td>
+<td width="50%" valign="top"><h3>Kreativ</h3>Dein eigenes Plot mit 34×34 Blöcken. <code>/plot auto</code> reicht.</td>
+<td width="50%" valign="top"><h3>BedWars</h3>1v1 und 2v2v2, für jede Runde entsteht eine neue Karte.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>⚔️ Arena</h3>FFA mit festem Kit und Geld pro Kill.</td>
-<td width="50%" valign="top"><h3>❄️ Spleef</h3>Zwei Ebenen Schnee, Schneebälle, der Letzte gewinnt.</td>
+<td width="50%" valign="top"><h3>Arena</h3>FFA mit festem Kit und Geld pro Kill.</td>
+<td width="50%" valign="top"><h3>Spleef</h3>Zwei Ebenen Schnee, Schneebälle, der Letzte gewinnt.</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><h3>🏃 Parkour</h3>Jeden Tag neue Strecken in vier Stufen mit Bestenliste.</td>
+<td colspan="2" valign="top"><h3>Parkour</h3>Jeden Tag neue Strecken in vier Stufen mit Bestenliste.</td>
 </tr>
 </table>
 
 Menüs gibt es auf Deutsch, Englisch, Russisch und Polnisch. Der Cookie SMP ist weiter auch direkt unter `cookie-smp.minecraft.party` erreichbar.
 
-## 👑 Team
+## Team
 
 Live vom Server, wird automatisch aktualisiert.
 
@@ -57,7 +57,7 @@ Live vom Server, wird automatisch aktualisiert.
 </table>
 <!-- TEAM-STATUS:END -->
 
-## 💬 Hilfe und Kontakt
+## Hilfe und Kontakt
 
 | Du willst | Dann hier lang |
 | :--- | :--- |
@@ -67,4 +67,4 @@ Live vom Server, wird automatisch aktualisiert.
 
 ---
 
-<div align="center"><sub>Mit 🍪 gebaut von <a href="https://github.com/KecksKruemmel">Kecks</a> und dem Team</sub></div>
+<div align="center"><sub>Gebaut von <a href="https://github.com/KecksKruemmel">Kecks</a> und dem Team</sub></div>
