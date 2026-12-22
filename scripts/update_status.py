@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-Fragt den Online-Status des Kecks Network Servers ab und schreibt eine
-aktuelle Team-Status-Tabelle zwischen die Marker in der README.md.
+Fragt den Online-Status des Kecks Network Servers ab und schreibt baut
+daraus team.svg. Der Workflow legt die Datei in den Branch status.
 
 Benoetigt: pip install mcstatus
 """
 
-import re
+import base64
+import os
 import sys
+import urllib.request
 
 from mcstatus import JavaServer
 
 SERVER_ADDRESS = "kecks-network.mctun.net"
-README_PATH = "README.md"
 
 # Rolle -> Minecraft-Name. Reihenfolge bestimmt die Reihenfolge in der Tabelle.
 TEAM = [
@@ -21,9 +22,6 @@ TEAM = [
     ("Admin", "Drr_Benjii"),
     ("Developer", "Tobias86825"),
 ]
-
-START_MARKER = "<!-- TEAM-STATUS:START -->"
-END_MARKER = "<!-- TEAM-STATUS:END -->"
 
 
 def get_online_players() -> tuple[set[str], bool] | None:
@@ -38,53 +36,52 @@ def get_online_players() -> tuple[set[str], bool] | None:
     return names, len(names) >= status.players.online
 
 
-def build_table(result: tuple[set[str], bool] | None) -> str:
-    online_players, complete = result if result is not None else (set(), False)
-    cells = []
-    for role, name in TEAM:
-        if name.casefold() in online_players:
-            status = "🟢 Online"
-        elif complete:
-            status = "🔴 Offline"
-        else:
-            status = "⚪ Unbekannt"
-        cells.append(
-            f'<td align="center" width="25%">'
-            f'<img src="https://mc-heads.net/avatar/{name}/96" width="72" alt="{name}"><br>'
-            f"<b>{name}</b><br><sub>{role}</sub><br>{status}</td>"
+def avatar(name: str) -> str:
+    """Kopf als Data URI, weil SVG in <img> keine externen Bilder laden darf."""
+    try:
+        req = urllib.request.Request(
+            f"https://mc-heads.net/avatar/{name}/96",
+            headers={"User-Agent": "kecks-network-status"},
         )
-    return "<table>\n<tr>\n" + "\n".join(cells) + "\n</tr>\n</table>"
+        with urllib.request.urlopen(req, timeout=10) as res:
+            data = base64.b64encode(res.read()).decode()
+        return f'<image x="64" y="16" width="72" height="72" href="data:image/png;base64,{data}"/>'
+    except Exception as exc:
+        print(f"Avatar {name} nicht geladen: {exc}", file=sys.stderr)
+        return '<rect x="64" y="16" width="72" height="72" rx="8" fill="#30363d"/>'
 
 
-def update_readme(table: str) -> bool:
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    pattern = re.compile(
-        re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER),
-        re.DOTALL,
+def build_svg(result: tuple[set[str], bool] | None) -> str:
+    online_players, complete = result if result is not None else (set(), False)
+    cards = []
+    for i, (role, name) in enumerate(TEAM):
+        if name.casefold() in online_players:
+            status, color = "Online", "#3fb950"
+        elif complete:
+            status, color = "Offline", "#f85149"
+        else:
+            status, color = "Unbekannt", "#8b949e"
+        cards.append(
+            f'<g transform="translate({i * 200},0)">'
+            f'<rect x="6" y="4" width="188" height="172" rx="12" fill="#161b22"/>'
+            f"{avatar(name)}"
+            f'<text x="100" y="114" fill="#f0f6fc" font-weight="bold">{name}</text>'
+            f'<text x="100" y="135" fill="#8b949e" font-size="12">{role}</text>'
+            f'<circle cx="60" cy="155" r="5" fill="{color}"/>'
+            f'<text x="106" y="160" fill="{color}">{status}</text></g>'
+        )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{len(TEAM) * 200}" height="180" '
+        f'viewBox="0 0 {len(TEAM) * 200} 180" font-family="Segoe UI,Helvetica,Arial,sans-serif" '
+        f'font-size="15" text-anchor="middle">' + "".join(cards) + "</svg>\n"
     )
-    replacement = f"{START_MARKER}\n{table}\n{END_MARKER}"
-
-    if not pattern.search(content):
-        print("Marker nicht gefunden, README wird nicht veraendert.", file=sys.stderr)
-        return False
-
-    new_content = pattern.sub(replacement, content)
-
-    if new_content == content:
-        return False
-
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(new_content)
-    return True
 
 
 def main() -> None:
-    online_players = get_online_players()
-    table = build_table(online_players)
-    changed = update_readme(table)
-    print("README aktualisiert." if changed else "Keine Aenderung noetig.")
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else "."
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "team.svg"), "w", encoding="utf-8") as f:
+        f.write(build_svg(get_online_players()))
 
 
 if __name__ == "__main__":

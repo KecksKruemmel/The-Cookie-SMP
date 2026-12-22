@@ -46,16 +46,7 @@ Menüs gibt es auf Deutsch, Englisch, Russisch und Polnisch. Der Cookie SMP ist 
 
 Live vom Server, wird automatisch aktualisiert.
 
-<!-- TEAM-STATUS:START -->
-<table>
-<tr>
-<td align="center" width="25%"><img src="https://mc-heads.net/avatar/Kecks_Kruemmel/96" width="72" alt="Kecks_Kruemmel"><br><b>Kecks_Kruemmel</b><br><sub>Owner</sub><br>🔴 Offline</td>
-<td align="center" width="25%"><img src="https://mc-heads.net/avatar/Jecrafter/96" width="72" alt="Jecrafter"><br><b>Jecrafter</b><br><sub>Manager</sub><br>🔴 Offline</td>
-<td align="center" width="25%"><img src="https://mc-heads.net/avatar/Drr_Benjii/96" width="72" alt="Drr_Benjii"><br><b>Drr_Benjii</b><br><sub>Admin</sub><br>🔴 Offline</td>
-<td align="center" width="25%"><img src="https://mc-heads.net/avatar/Tobias86825/96" width="72" alt="Tobias86825"><br><b>Tobias86825</b><br><sub>Developer</sub><br>🔴 Offline</td>
-</tr>
-</table>
-<!-- TEAM-STATUS:END -->
+<img src="https://raw.githubusercontent.com/KecksKruemmel/The-Cookie-SMP/status/team.svg" width="100%" alt="Team: Kecks_Kruemmel (Owner), Jecrafter (Manager), Drr_Benjii (Admin), Developer Tobias86825, mit Onlinestatus">
 
 ## Hilfe und Kontakt
 
