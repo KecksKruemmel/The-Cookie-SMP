@@ -36,6 +36,15 @@ def get_online_players() -> tuple[set[str], bool] | None:
     return names, len(names) >= status.players.online
 
 
+DEFS = (
+    '<defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/>'
+    '<stop offset=".25" stop-color="#f59a10"/><stop offset=".5" stop-color="#3a1a08"/>'
+    '<stop offset=".75" stop-color="#ffb84a"/><stop offset="1" stop-color="#aab4cf"/></linearGradient>'
+    '<radialGradient id="bg" cx=".35" cy="0" r="1"><stop offset="0" stop-color="#3a1a08"/>'
+    '<stop offset=".7" stop-color="#0c0709"/><stop offset="1" stop-color="#050406"/></radialGradient></defs>'
+)
+
+
 def avatar(name: str) -> str:
     """Kopf als Data URI, weil SVG in <img> keine externen Bilder laden darf."""
     try:
@@ -63,9 +72,9 @@ def build_svg(result: tuple[set[str], bool] | None) -> str:
             status, color = "Unbekannt", "#8b949e"
         cards.append(
             f'<g transform="translate({i * 200},0)">'
-            f'<rect x="6" y="4" width="188" height="172" rx="12" fill="#161b22"/>'
+            f'<rect x="6" y="4" width="188" height="172" rx="20" fill="url(#bg)" stroke="url(#rim)" stroke-width="3"/>'
             f"{avatar(name)}"
-            f'<text x="100" y="114" fill="#f0f6fc" font-weight="bold">{name}</text>'
+            f'<text x="100" y="114" fill="#ffd98a" font-weight="bold">{name}</text>'
             f'<text x="100" y="135" fill="#8b949e" font-size="12">{role}</text>'
             f'<circle cx="60" cy="155" r="5" fill="{color}"/>'
             f'<text x="106" y="160" fill="{color}">{status}</text></g>'
@@ -73,7 +82,7 @@ def build_svg(result: tuple[set[str], bool] | None) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{len(TEAM) * 200}" height="180" '
         f'viewBox="0 0 {len(TEAM) * 200} 180" font-family="Segoe UI,Helvetica,Arial,sans-serif" '
-        f'font-size="15" text-anchor="middle">' + "".join(cards) + "</svg>\n"
+        f'font-size="15" text-anchor="middle">' + DEFS + "".join(cards) + "</svg>\n"
     )
 
 

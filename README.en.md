@@ -1,12 +1,17 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Kecks Network" width="100%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/banner-still.webp">
+  <img src="assets/brand/banner.webp" width="100%" alt="Kecks Network">
+</picture>
 
 ### One server, seven modes. German and English, version 1.8 and up.
 
-[![Discord](https://img.shields.io/badge/Discord-Join-F59E0B?style=for-the-badge&logo=discord&logoColor=white&labelColor=161b22)](https://discord.gg/kaTjfWDTFJ)
-[![Vote](https://img.shields.io/badge/Vote-minecraft%E2%80%93server.eu-F59E0B?style=for-the-badge&labelColor=161b22)](https://minecraft-server.eu/vote/index/23A3A)
-[![Deutsch](https://img.shields.io/badge/Auf-Deutsch%20lesen-F59E0B?style=for-the-badge&labelColor=161b22)](README.md)
+<p align="center">
+  <a href="https://discord.gg/kaTjfWDTFJ"><img src="assets/brand/join_en.webp" height="46" alt="Join Discord"></a>
+  <a href="https://minecraft-server.eu/vote/index/23A3A"><img src="assets/brand/vote_en.webp" height="46" alt="Vote"></a>
+  <a href="README.md"><img src="assets/brand/de.webp" height="46" alt="Deutsch"></a>
+</p>
 
 </div>
 
